@@ -56,10 +56,12 @@ function productOut(p, admin) {
   return o;
 }
 
-function ordersOut(db, rows, withCustomer) {
+async function ordersOut(db, rows, withCustomer) {
   if (!rows.length) return [];
   const ids = rows.map((r) => r.id);
-  const items = db.prepare(`SELECT order_id, product_id, name, unit, qty, price_paise FROM order_items WHERE order_id IN (${ids.map(() => '?').join(',')})`).all(...ids);
+  const placeholders = ids.map((_, i) => `$${i + 1}`).join(',');
+  const result = await db.query(`SELECT order_id, product_id, name, unit, qty, price_paise FROM order_items WHERE order_id IN (${placeholders})`, ids);
+  const items = result.rows;
   const by = new Map();
   for (const it of items) {
     if (!by.has(it.order_id)) by.set(it.order_id, []);
