@@ -2,7 +2,7 @@ services:
   - type: web
     name: pnr-enterprises
     runtime: node
-    plan: 0.5c-512mb
+    plan: free
     region: singapore
     rootDir: PNR-ENTERPRISES/pnr-enterprises
     buildCommand: npm ci
@@ -15,11 +15,7 @@ services:
         value: "1"
       - key: FORCE_HTTPS
         value: "true"
-      - key: DB_PATH
-        value: /var/data/pnr.db
       - key: SEED_PRODUCTS
         value: "true"
-    disk:
-      name: pnr-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: DATABASE_URL
+        sync: false
