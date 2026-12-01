@@ -76,6 +76,20 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at BIGINT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at);
+-- This app uses its own server-side cookie authentication and never exposes
+-- database access through Supabase's Data API. Keep public tables unavailable
+-- to Supabase API roles as defense in depth; the trusted postgres connection
+-- used by this server remains able to access them.
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE products ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE order_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_log ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated;
 `;
 
 function createDatabase(pool) {
@@ -119,6 +133,8 @@ async function openDb() {
   const pool = new Pool({
     connectionString: cfg.databaseUrl,
     ssl: { rejectUnauthorized: true },
+    // One Render instance on the free plan connects through Supabase's shared
+    // session pooler (IPv4 compatible); keep the app-side pool deliberately small.
     max: 5,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 15000,
