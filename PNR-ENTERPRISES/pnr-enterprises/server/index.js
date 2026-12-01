@@ -63,20 +63,20 @@ function createApp(db) {
   return app;
 }
 
-function start() {
-  const db = openDb();
+async function start() {
+  const db = await openDb();
   const app = createApp(db);
-  const hasAdmin = db.prepare("SELECT 1 FROM users WHERE role = 'admin'").get();
+  const hasAdmin = (await db.query("SELECT 1 FROM users WHERE role = 'admin' LIMIT 1")).rowCount > 0;
   const server = app.listen(cfg.port, () => {
     console.log(`PNR ENTERPRISES running on http://localhost:${cfg.port}`);
     if (!hasAdmin) console.log('No admin account yet. Create one with:  npm run create-admin');
     if (cfg.prod && !cfg.cookieSecure) console.warn('WARNING: COOKIE_SECURE is off in production. Serve the site over HTTPS.');
   });
-  setInterval(() => db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(Date.now()), 60 * 60 * 1000).unref();
-  const stop = () => server.close(() => { db.close(); process.exit(0); });
+  setInterval(() => db.query('DELETE FROM sessions WHERE expires_at < $1', [Date.now()]).catch(console.error), 60 * 60 * 1000).unref();
+  const stop = () => server.close(async () => { await db.close(); process.exit(0); });
   process.on('SIGTERM', stop);
   process.on('SIGINT', stop);
 }
 
-if (require.main === module) start();
+if (require.main === module) start().catch((err) => { console.error(err); process.exit(1); });
 module.exports = { createApp };
