@@ -10,7 +10,7 @@ const num = (v, d) => (v !== undefined && v !== '' && Number.isFinite(Number(v))
 module.exports = {
   prod,
   port: num(env.PORT, 3000),
-  dbFile: env.DB_PATH || path.join(__dirname, '..', 'data', 'pnr.db'),
+  databaseUrl: env.DATABASE_URL || '',
 
   // Hosting
   trustProxy: env.TRUST_PROXY || '',            // e.g. "1" when behind Render/Railway/nginx
