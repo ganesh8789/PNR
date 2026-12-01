@@ -1,0 +1,22 @@
+{
+  "name": "pnr-enterprises",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PNR ENTERPRISES - retail and wholesale grocery store with secure customer and admin login",
+  "main": "server/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test",
+    "create-admin": "node scripts/create-admin.js",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "zod": "^4.6.7"
+  }
+}

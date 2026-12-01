@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: pnr-enterprises
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: DB_PATH
+        value: /var/data/pnr.db
+      - key: SEED_PRODUCTS
+        value: "true"
+    disk:
+      name: pnr-data
+      mountPath: /var/data
+      sizeGB: 1

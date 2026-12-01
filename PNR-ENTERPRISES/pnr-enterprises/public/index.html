@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PNR ENTERPRISES</title>
+  <meta name="description" content="PNR ENTERPRISES: groceries and daily supplies for homes (retail) and for shops, hotels and offices (wholesale).">
+  <meta name="theme-color" content="#0b6b4f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#shop" aria-label="PNR ENTERPRISES home"><span class="logo">PNR</span><span class="bn">ENTERPRISES</span></a>
+      <div class="seg" role="group" aria-label="Shopping mode">
+        <button id="mR" data-act="mode" data-v="retail">Retail</button>
+        <button id="mW" data-act="mode" data-v="wholesale">Wholesale</button>
+      </div>
+      <div class="acct" id="acct"></div>
+      <button class="btn cartb" data-act="openCart" aria-label="Open cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 7H6"/></svg>
+        Cart <b id="cartN" hidden>0</b>
+      </button>
+    </div>
+    <div class="wrap searchrow" id="searchrow"><input class="search" id="q" type="search" placeholder="Search rice, milk, oil, soap..." aria-label="Search products" autocomplete="off"></div>
+  </header>
+
+  <main class="wrap" id="app"><p class="empty">Loading the shelves…</p></main>
+  <div class="float" id="float" hidden></div>
+  <div id="layer"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="empty">Please turn on JavaScript to shop at PNR ENTERPRISES.</p></noscript>
+</body>
+</html>
