@@ -4,7 +4,7 @@ Retail and wholesale grocery store with customer login, a separate admin portal,
 
 ## Run it locally
 
-You need Node.js 20 or newer and a PostgreSQL database. Create a Supabase project, then set its connection string as `DATABASE_URL` in the environment or in a local `.env` file:
+You need Node.js 20 or newer and a PostgreSQL database. Create a Supabase project, open **Connect**, choose **Session pooler**, and use that connection string as `DATABASE_URL`. Render's network is IPv4-only, so the Supabase Free direct connection (IPv6) will not work there. Keep the connection string private; store it in Render's Environment settings for deployment or in a local `.env` file for development:
 
 ```bash
 npm ci
@@ -29,7 +29,7 @@ Open http://localhost:3000. The app creates its tables and adds 38 starter produ
 
 ## Deploy without a paid plan
 
-The checked-in `render.yaml` configures the app to run from this directory on Render Free and sets `DATABASE_URL` as a secret value to add during service setup. Create a free Supabase project and use its PostgreSQL connection string. Keep the string private.
+The checked-in `render.yaml` configures the app to run from this directory on Render Free and sets `DATABASE_URL` as a secret value to add during service setup. In Supabase, open **Connect → Session pooler** and copy the URI into Render's `DATABASE_URL` field. Do not use the direct connection string on Render's IPv4-only network.
 
 Render Free services sleep after inactivity and can take about a minute to start. Supabase Free projects can pause after a week of low database activity and do not include automatic database backups. Export important data regularly.
 
@@ -37,7 +37,7 @@ To create an admin account, run `npm run create-admin` with `DATABASE_URL` set t
 
 ## Backups
 
-`npm run backup` uses `pg_dump` from the PostgreSQL client tools and saves a custom-format dump locally. Set `DATABASE_URL` and optionally `BACKUP_DIR`. Keep copies outside the server. Supabase Free does not provide automatic backups.
+`npm run backup` uses `pg_dump` from the PostgreSQL client tools and saves a custom-format dump locally. Set `DATABASE_URL` and optionally `BACKUP_DIR`. It can use the Supabase session-pooler URI. Keep copies outside the server. Supabase Free does not provide automatic backups.
 
 ## Day to day
 
